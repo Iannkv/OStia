@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Colors for Kids — Colores fáciles en inglés</title>
+  <meta name="description" content="Página infantil para aprender colores en inglés. Diseño colorido, tarjetas, quiz y pronunciación." />
+  <style>
+    /* ===========================
+       Reset y variables
+       =========================== */
+    :root{
+      --bg:#fffbf2;
+      --card:#ffffff;
+      --muted:#6b6b6b;
+      --accent:#ff6b6b;
+      --accent-2:#6bdeff;
+      --shadow: 0 8px 24px rgba(12,24,48,0.08);
+      --radius: 14px;
+      --kid-font: 'Comic Sans MS', 'Segoe UI', 'Segoe UI Emoji', Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--kid-font);
+      background: radial-gradient(circle at 10% 10%, #fffbea 0%, var(--bg) 40%),
+                  linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+      color:#18314b;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.3;
+      padding:32px;
+    }
+
+    /* ===========================
+       Layout principal
+       =========================== */
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:24px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo .icon{
+      width:72px;
+      height:72px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--accent), #ffb86b);
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:900;
+      font-size:28px;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .title h1{
+      margin:0;
+      font-size:26px;
+      letter-spacing:0.4px;
+    }
+
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* ===========================
+       Hero / Controls
+       =========================== */
+    .hero{
+      display:flex;
+      gap:20px;
+      align-items:flex-start;
+      margin-bottom:28px;
+    }
+
+    .hero .left{
+      flex:1 1 480px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero .right{
+      width:360px;
+      min-width:260px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+
+    .search{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .search input{
+      flex:1;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(12,24,48,0.06);
+      font-size:15px;
+      background:white;
+      outline:none;
+    }
+
+    .search button{
+      padding:10px 12px;
+      border-radius:12px;
+      border:none;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .control-btn{
+      background:white;
+      padding:10px 12px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+      border:none;
+      cursor:pointer;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-weight:700;
+    }
+
+    .small{
+      padding:8px 10px;
+      font-size:13px;
+      border-radius:10px;
+    }
+
+    /* ===========================
+       Grid de colores
+       =========================== */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      transition:transform .16s ease, box-shadow .16s ease;
+      cursor:pointer;
+    }
+
+    .card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(12,24,48,0.12) }
+
+    .swatch{
+      width:72px;
+      height:72px;
+      border-radius:12px;
+      flex:0 0 72px;
+      box-shadow:inset 0 -6px 18px rgba(0,0,0,0.08);
+      border: 3px solid rgba(255,255,255,0.2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      color:rgba(255,255,255,0.9);
+      text-shadow:0 1px 0 rgba(0,0,0,0.24);
+    }
+
+    .meta{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .meta .name{
+      font-weight:900;
+      font-size:18px;
+    }
+
+    .meta .desc{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .meta .examples{
+      display:flex;
+      gap:8px;
+      margin-top:6px;
+    }
+
+    .pill{
+      padding:6px 8px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+      border-radius:10px;
+      border:1px solid rgba(12,24,48,0.04);
+      font-weight:700;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* ===========================
+       Flashcards imprimibles
+       =========================== */
+    .flashcards{
+      margin-top:28px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    .card-large{
+      width:160px;
+      height:160px;
+      border-radius:12px;
+      padding:12px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:900;
+      font-size:20px;
+      position:relative;
+    }
+
+    .card-large .label{
+      margin-top:10px;
+      background:rgba(255,255,255,0.6);
+      color:#18314b;
+      padding:6px 10px;
+      border-radius:10px;
+      font-weight:800;
+      font-size:14px;
+    }
+
+    .print-actions{
+      margin-top:12px;
+      display:flex;
+      gap:8px;
+    }
+
+    /* ===========================
+       Quiz section
+       =========================== */
+    .quiz{
+      margin-top:28px;
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .quiz-box{
+      flex:1;
+      min-width:300px;
+      background:linear-gradient(180deg,#fff,#fefefe);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+    }
+
+    .progress{
+      height:12px;
+      background:rgba(12,24,48,0.06);
+      border-radius:8px;
+      overflow:hidden;
+      margin-bottom:10px;
+    }
+
+    .progress > i{
+      display:block;
+      height:100%;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      width:0%;
+      transition:width .3s ease;
+    }
+
+    .options{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .option{
+      padding:10px 12px;
+      background:white;
+      border-radius:12px;
+      min-width:110px;
+      text-align:center;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      font-weight:800;
+    }
+
+    .option.correct{
+      border:3px solid #4ade80;
+      transform:scale(1.02);
+    }
+
+    .option.wrong{
+      border:3px solid #fb7185;
+      opacity:0.9;
+      transform:scale(0.98);
+    }
+
+    /* ===========================
+       Footer y utilidades
+       =========================== */
+    footer{
+      margin-top:36px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .help{
+      display:flex;
+      gap:10px;
+    }
+
+    /* ===========================
+       Responsive
+       =========================== */
+    @media (max-width:980px){
+      .hero{flex-direction:column}
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .hero .right{width:100%}
+    }
+
+    @media (max-width:560px){
+      .grid{grid-template-columns: 1fr}
+      .logo .icon{width:56px;height:56px;font-size:22px}
+    }
+
+    /* ===========================
+       Print styles
+       =========================== */
+    @media print{
+      body{background:white;color:#111;padding:6mm}
+      .controls, header, footer, .search, .hero .right, .quiz-box .controls { display:none !important }
+      .card-large{page-break-inside:avoid; box-shadow:none}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <div class="icon">C</div>
+        <div class="title">
+          <h1>Colors for Kids</h1>
+          <p>Aprende los colores en inglés — ¡divertido y fácil!</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="control-btn small" id="btn-speak-all" title="Play all names">🔊 Play all</button>
+        <button class="control-btn small" id="btn-shuffle" title="Shuffle colors">🔀 Shuffle</button>
+        <button class="control-btn small" id="btn-print" title="Print flashcards">🖨️ Print</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h2 style="margin:0;font-size:20px">Colors — Easy English Words</h2>
+            <p style="margin:6px 0 0;color:var(--muted)">Click a color to hear it, see example words, or use the quiz to practice.</p>
+          </div>
+          <div style="text-align:right">
+            <div class="pill">For ages 3+</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">No ads. Offline-friendly.</div>
+          </div>
+        </div>
+
+        <div class="grid" id="colorGrid" aria-live="polite">
+          <!-- Tarjetas generadas por JavaScript -->
+        </div>
+      </div>
+
+      <aside class="right" aria-label="Controls">
+        <div class="search">
+          <input id="search" placeholder="Search color name (English) — e.g., blue" aria-label="Search colors" />
+          <button id="clearSearch" title="Clear">✖</button>
+        </div>
+
+        <div class="controls" style="margin-top:8px">
+          <button class="control-btn" id="btn-random" title="Show random color">🎲 Random</button>
+          <button class="control-btn" id="btn-toggle-flash" title="Toggle flashcards">🃏 Flashcards</button>
+          <button class="control-btn" id="btn-start-quiz" title="Start quiz">❓ Quiz</button>
+        </div>
+
+        <div style="margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffbef);box-shadow:var(--shadow)">
+          <strong style="display:block">Quick Tips</strong>
+          <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px">
+            <li>Tap a color to hear the English word.</li>
+            <li>Use Print to make physical flashcards.</li>
+            <li>Try the quiz to test memory.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="flashcards" id="flashcards" aria-hidden="true" style="display:none">
+      <!-- Flashcards grandes -->
+    </section>
+
+    <section class="quiz" id="quizSection" style="display:none">
+      <div class="quiz-box" id="quizBox">
+        <h3 style="margin-top:0">Quiz: Guess the color name</h3>
+        <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
+        <div id="quizSwatch" style="height:120px;border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow)"></div>
+        <div class="options" id="quizOptions"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <button class="control-btn small" id="quizNext">Next</button>
+          <div style="flex:1;text-align:right;color:var(--muted)"><span id="quizScore">Score: 0</span></div>
+        </div>
+      </div>
+
+      <div style="width:280px;min-width:240px">
+        <div class="quiz-box">
+          <h4 style="margin-top:0">Quiz Help</h4>
+          <p style="color:var(--muted);font-size:14px">Choose the correct English word for the color shown. Use your ears — press the color to hear it first.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="control-btn small" id="btn-quiz-reset">Reset</button>
+            <button class="control-btn small" id="btn-quiz-easy">Easy</button>
+            <button class="control-btn small" id="btn-quiz-hard">Hard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Made with ❤️ for curious kids</div>
+      <div class="help">
+        <div style="color:var(--muted)">Tip: Use speakers for pronunciation</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ===========================
+    // Datos: colores con nombre en inglés y ejemplos
+    // ===========================
+    const COLORS = [
+      { name: 'red', display: 'Red', hex: '#f44336', examples: ['apple','firetruck'] },
+      { name: 'pink', display: 'Pink', hex: '#ff91b0', examples: ['flower','balloon'] },
+      { name: 'orange', display: 'Orange', hex: '#ff9800', examples: ['carrot','pumpkin'] },
+      { name: 'yellow', display: 'Yellow', hex: '#ffd54f', examples: ['banana','sun'] },
+      { name: 'lime', display: 'Lime', hex: '#cddc39', examples: ['leaf','lizard'] },
+      { name: 'green', display: 'Green', hex: '#4caf50', examples: ['grass','frog'] },
+      { name: 'teal', display: 'Teal', hex: '#009688', examples: ['ocean','leaf'] },
+      { name: 'cyan', display: 'Cyan', hex: '#00bcd4', examples: ['river','bubble'] },
+      { name: 'blue', display: 'Blue', hex: '#2196f3', examples: ['sky','ocean'] },
+      { name: 'indigo', display: 'Indigo', hex: '#3f51b5', examples: ['jeans','night'] },
+      { name: 'violet', display: 'Violet', hex: '#8e24aa', examples: ['flower','grape'] },
+      { name: 'purple', display: 'Purple', hex: '#9c27b0', examples: ['berry','crown'] },
+      { name: 'brown', display: 'Brown', hex: '#795548', examples: ['tree','chocolate'] },
+      { name: 'tan', display: 'Tan', hex: '#d2b48c', examples: ['sand','hat'] },
+      { name: 'beige', display: 'Beige', hex: '#f5f5dc', examples: ['paper','bread'] },
+      { name: 'maroon', display: 'Maroon', hex: '#800000', examples: ['chestnut','coat'] },
+      { name: 'olive', display: 'Olive', hex: '#808000', examples: ['leaf','olive'] },
+      { name: 'magenta', display: 'Magenta', hex: '#ff00ff', examples: ['marker','flower'] },
+      { name: 'gold', display: 'Gold', hex: '#ffd700', examples: ['coin','trophy'] },
+      { name: 'silver', display: 'Silver', hex: '#c0c0c0', examples: ['spoon','robot'] },
+      { name: 'black', display: 'Black', hex: '#111111', examples: ['cat','night'] },
+      { name: 'white', display: 'White', hex: '#ffffff', examples: ['cloud','paper'] },
+      { name: 'gray', display: 'Gray', hex: '#9e9e9e', examples: ['stone','elephant'] },
+      { name: 'skyblue', display: 'Sky Blue', hex: '#87ceeb', examples: ['day','kite'] },
+      { name: 'peach', display: 'Peach', hex: '#ffccbc', examples: ['fruit','blush'] },
+      { name: 'mint', display: 'Mint', hex: '#98ff98', examples: ['leaf','candy'] },
+      { name: 'lavender', display: 'Lavender', hex: '#e6e6fa', examples: ['scent','flower'] },
+      { name: 'coral', display: 'Coral', hex: '#ff7f50', examples: ['reef','fish'] },
+      { name: 'navy', display: 'Navy', hex: '#001f3f', examples: ['uniform','ocean'] },
+      { name: 'turquoise', display: 'Turquoise', hex: '#40e0d0', examples: ['sea','gem'] },
+      // Puedes añadir más colores si quieres...
+    ];
+
+    // Orden actual de colores (mutable)
+    let currentColors = [...COLORS];
+
+    // Referencias DOM
+    const colorGrid = document.getElementById('colorGrid');
+    const flashcardsEl = document.getElementById('flashcards');
+    const searchInput = document.getElementById('search');
+    const clearSearch = document.getElementById('clearSearch');
+    const btnShuffle = document.getElementById('btn-shuffle');
+    const btnRandom = document.getElementById('btn-random');
+    const btnToggleFlash = document.getElementById('btn-toggle-flash');
+    const btnPrint = document.getElementById('btn-print');
+    const btnSpeakAll = document.getElementById('btn-speak-all');
+    const btnStartQuiz = document.getElementById('btn-start-quiz');
+
+    // Quiz refs
+    const quizSection = document.getElementById('quizSection');
+    const quizBox = document.getElementById('quizBox');
+    const quizSwatch = document.getElementById('quizSwatch');
+    const quizOptions = document.getElementById('quizOptions');
+    const progressBar = document.getElementById('progressBar');
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizNext = document.getElementById('quizNext');
+    const btnQuizReset = document.getElementById('btn-quiz-reset');
+    const btnQuizEasy = document.getElementById('btn-quiz-easy');
+    const btnQuizHard = document.getElementById('btn-quiz-hard');
+
+    // Estado del quiz
+    let quizState = {
+      index:0,
+      score:0,
+      attempts:0,
+      pool:[],
+      difficulty:'easy',
+    };
+
+    // ===========================
+    // Utilidades
+    // ===========================
+    function speak(text){
+      if('speechSynthesis' in window){
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+      } else {
+        console.log('Speech API no disponible');
+      }
+    }
+
+    function contrastColor(hex){
+      // Returns white or black text for contrast
+      const c = hex.replace('#','');
+      const r = parseInt(c.substr(0,2),16);
+      const g = parseInt(c.substr(2,2),16);
+      const b = parseInt(c.substr(4,2),16);
+      const luminance = (0.299*r + 0.587*g + 0.114*b)/255;
+      return luminance > 0.6 ? '#111' : '#fff';
+    }
+
+    function createCard(color){
+      const card = document.createElement('button');
+      card.className = 'card';
+      card.setAttribute('type','button');
+      card.setAttribute('data-color',color.name);
+      card.setAttribute('aria-label', color.display + ' color');
+      card.innerHTML = `
+        <div class="swatch" style="background:${color.hex}; color:${contrastColor(color.hex)}">${color.display[0]}</div>
+        <div class="meta">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div>
+              <div class="name">${color.display}</div>
+              <div class="desc" style="margin-top:6px">English: <strong style="font-weight:900">${color.name}</strong></div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill">${color.hex.toUpperCase()}</div>
+            </div>
+          </div>
+          <div class="examples" aria-hidden="true">
+            <div class="pill">${color.examples[0] || ''}</div>
+            <div class="pill">${color.examples[1] || ''}</div>
+          </div>
+        </div>
+      `;
+
+      // Interacciones
+      card.addEventListener('click', () => {
+        // reproducir pronunciación
+        speak(color.name);
+        // animación de pulso en la tarjeta
+        card.style.transform = 'scale(1.03)';
+        setTimeout(()=> card.style.transform = '', 260);
+      });
+
+      return card;
+    }
+
+    function renderGrid(list){
+      colorGrid.innerHTML = '';
+      list.forEach(c => colorGrid.appendChild(createCard(c)));
+    }
+
+    function renderFlashcards(list){
+      flashcardsEl.innerHTML = '';
+      list.forEach(c => {
+        const el = document.createElement('div');
+        el.className = 'card-large';
+        el.style.background = `linear-gradient(180deg, ${c.hex}, ${shade(c.hex,-8)})`;
+        el.innerHTML = `
+          <div style="font-size:28px">${c.display}</div>
+          <div class="label">${c.name}</div>
+        `;
+        // pronounce on click
+        el.addEventListener('click', ()=> speak(c.name));
+        flashcardsEl.appendChild(el);
+      });
+    }
+
+    // Genera sombra/variación del color
+    function shade(hex, percent) {
+      const f=parseInt(hex.slice(1),16),t=percent<0?0:255,p=percent<0?percent*-1:percent;
+      const R=f>>16,G=f>>8&0x00FF,B=f&0x0000FF;
+      const newR=Math.round((t-R)*p/100)+R;
+      const newG=Math.round((t-G)*p/100)+G;
+      const newB=Math.round((t-B)*p/100)+B;
+      return "#"+(0x1000000 + (newR<<16) + (newG<<8) + newB).toString(16).slice(1);
+    }
+
+    // ===========================
+    // Eventos de control
+    // ===========================
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) {
+        renderGrid(currentColors);
+        return;
+      }
+      const filtered = currentColors.filter(c => c.name.includes(q) || c.display.toLowerCase().includes(q));
+      renderGrid(filtered);
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      renderGrid(currentColors);
+      searchInput.focus();
+    });
+
+    btnShuffle.addEventListener('click', ()=> {
+      currentColors = shuffleArray(currentColors);
+      renderGrid(currentColors);
+    });
+
+    btnRandom.addEventListener('click', ()=> {
+      const c = currentColors[Math.floor(Math.random()*currentColors.length)];
+      speak(c.name);
+      alert('Random color: ' + c.display + ' — ' + c.name);
+    });
+
+    btnToggleFlash.addEventListener('click', ()=> {
+      const visible = flashcardsEl.style.display !== 'none';
+      flashcardsEl.style.display = visible ? 'none' : 'flex';
+      if(!visible){
+        renderFlashcards(currentColors);
+      }
+    });
+
+    btnPrint.addEventListener('click', ()=> {
+      // Mostrar las flashcards antes de imprimir
+      if(flashcardsEl.style.display === 'none'){
+        renderFlashcards(currentColors);
+        flashcardsEl.style.display = 'flex';
+        setTimeout(()=> window.print(), 400);
+      } else {
+        window.print();
+      }
+    });
+
+    btnSpeakAll.addEventListener('click', async ()=> {
+      for(const c of currentColors){
+        speak(c.name);
+        // Esperar un poco entre palabras
+        await new Promise(r => setTimeout(r, 600));
+      }
+    });
+
+    // ===========================
+    // Quiz: lógica y UI
+    // ===========================
+    function startQuiz(difficulty='easy'){
+      quizSection.style.display = 'flex';
+      quizState.difficulty = difficulty;
+      quizState.pool = shuffleArray([...currentColors]);
+      quizState.index = 0;
+      quizState.score = 0;
+      quizState.attempts = 0;
+      updateQuiz();
+    }
+
+    function updateQuiz(){
+      const total = quizState.pool.length;
+      const pos = quizState.index;
+      const item = quizState.pool[pos % total];
+      // swatch
+      quizSwatch.style.background = item.hex;
+      quizSwatch.style.color = contrastColor(item.hex);
+      // options
+      const options = makeOptions(item, quizState.difficulty);
+      quizOptions.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'option';
+        b.textContent = opt.display;
+        b.addEventListener('click', ()=> handleAnswer(opt, item, b));
+        quizOptions.appendChild(b);
+      });
+      // progress
+      const pct = Math.round((pos/total) * 100);
+      progressBar.style.width = pct + '%';
+      quizScoreEl.textContent = `Score: ${quizState.score}`;
+    }
+
+    function handleAnswer(selected, correct, btnEl){
+      quizState.attempts++;
+      const optionsButtons = Array.from(quizOptions.children);
+      optionsButtons.forEach(b => b.disabled = true);
+      if(selected.name === correct.name){
+        btnEl.classList.add('correct');
+        quizState.score++;
+        speak(selected.name);
+      } else {
+        btnEl.classList.add('wrong');
+        // marcar la correcta
+        optionsButtons.forEach(b=>{
+          if(b.textContent === correct.display) b.classList.add('correct');
+        });
+      }
+      quizScoreEl.textContent = `Score: ${quizState.score}`;
+    }
+
+    quizNext.addEventListener('click', ()=> {
+      quizState.index++;
+      if(quizState.index >= quizState.pool.length){
+        alert('Quiz finished! Score: ' + quizState.score + ' / ' + quizState.attempts);
+        quizState.index = 0;
+        quizSection.style.display = 'none';
+      } else {
+        updateQuiz();
+      }
+    });
+
+    btnStartQuiz.addEventListener('click', ()=> startQuiz('easy'));
+    btnQuizReset.addEventListener('click', ()=> startQuiz('easy'));
+    btnQuizEasy.addEventListener('click', ()=> startQuiz('easy'));
+    btnQuizHard.addEventListener('click', ()=> startQuiz('hard'));
+
+    function makeOptions(correct, difficulty='easy'){
+      // seleccionar 3 distractores
+      const pool = currentColors.filter(c=>c.name !== correct.name);
+      const shuffled = shuffleArray(pool).slice(0,3);
+      const opts = [correct, ...shuffled];
+      if(difficulty === 'hard'){
+        // mezclar con nombres similares (if available) — para demo, keep same
+      }
+      return shuffleArray(opts);
+    }
+
+    // ===========================
+    // Helpers
+    // ===========================
+    function shuffleArray(arr){
+      const copy = arr.slice();
+      for(let i = copy.length -1; i>0; i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Inicializar UI
+    (function init(){
+      renderGrid(currentColors);
+      renderFlashcards(currentColors);
+      // Accesibilidad: permitir navegación por teclado en tarjetas
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'f' && (e.ctrlKey || e.metaKey)) {
+          // ctrl+f toggles flashcards for quick testing
+          e.preventDefault();
+          btnToggleFlash.click();
+        }
+      });
+    })();
+
+    // ===========================
+    // Small extra: make keyboard shortcuts friendly
+    // ===========================
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === ' ' && document.activeElement && document.activeElement.classList.contains('card')){
+        e.preventDefault();
+        document.activeElement.click();
+      }
+    });
+
+    // ===========================
+    // End of script
+    // ===========================
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
